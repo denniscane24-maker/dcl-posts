@@ -13,6 +13,16 @@ The loop: post → read the numbers at 24 h and 48 h → change ONE thing → re
 
 Goal: keep testing (up to 20) until one reel passes 10,000 views. Post each one as soon as it passes review; no scheduling.
 
+| G | 2026-12-21 10:43 | hook-first 15 s, ONE word at a time, captions mid | caption style | cov_text (MY PRODUCER RUINED MY SONG 😭) | pending (QA 85) |
+| K | 2026-12-21 10:47 | boxed, rhyme section 27.9-45.8 s, white box title WHY DOES HE RAP LIKE LOGIC? 😂 | different part of song + curiosity title | cov_drama (SHE GOT A NEW MAN 👀) | pending |
+| H2 | 2026-12-21 ~11:00 | boxed opening, white box title MY PRODUCER DID THE AD LIBS 😭 | title style (box) | cov_bosh (I'M MACKIN MY BOSH 💀) | pending (QA 84) |
+
+## Review lessons (not posted)
+- F, J, L rejected: captions in the middle of a full-screen vertical sit ON the face/eyes and block reactions. Keep captions BELOW the face (chest) or zoom out.
+- Thin marker-font titles at y=70 are too small and too high. Use the white box title, near the top but not at the very top.
+- Zoomed-out layout (crop 760 wide, picture starts at y=250, box title at y=70, captions at chest height) keeps the face clear: variation M.
+- No Rick Ross on covers (Dennis). Covers: middle title, aimed at viewers' desires (drama, curiosity, humour).
+
 ## Test ideas (Dennis, 2026-12-21). Change ONE per variation:
 - Emoji in the top title (e.g. "I LET MY PRODUCER DO AD LIBS 😭")
 - Captions in the middle of the screen instead of lower down
