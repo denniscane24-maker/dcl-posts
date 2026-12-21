@@ -33,3 +33,6 @@ Goal: keep testing (up to 20) until one reel passes 10,000 views. Post each one 
 - Covers: other famous funny faces, different 2-line hooks
 - Length: 10 s / 15 s / 25 s
 - Hook: open on the punchline vs open on the first line
+
+## New series (Dennis, 2026-12-21 evening): first 6 posts are Instagram Trial Reels, no schedule, 15-30 s, show highlights not the back end of the track, always learn and re-run until one feels right; at 10K views post to IG/TikTok/YouTube.
+| N1 | 2026-12-21 15:25 (Indianapolis) | intro, 24 s, full vertical, POV box "TAKES THE MIC", no fades on graphics | baseline of new series | cov_N1_studio_pov (real studio photo by Xalo Mustafa CC BY-SA 4.0, NC, POV box) | PENDING (Metricool id 479250172) |
