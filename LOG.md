@@ -40,3 +40,6 @@ Goal: keep testing (up to 20) until one reel passes 10,000 views. Post each one 
 - N2 review (frames, 3 reels): N2 intro 84 PASS; V2b_late 70 FAIL; V3b_mid 72 FAIL (cheese/confetti falls on captions and face, Bosh cutout covers face ~18-20 s, cereal bowl on chin ~12 s).
 | N2 | 2026-12-21 15:48 (Indianapolis) | fixed intro 24 s (cheese moved inward) | cover + caption: "I'M ROBBING YOU" studio cover instead of POV cover | cov_N2_robbing_studio | PENDING (Metricool id 479284392, QA 84) |
 Next: fix V2b/V3b (keep confetti inside picture band, move Bosh and cheese off face), rescore, post N3/N4.
+- N3 78 (fail, not posted). N4 (cheese, bowl, bursts and NBA badge removed; fewer graphics) review: 84 PASS.
+| N4 | 2026-12-21 16:04 (Indianapolis) | cleaner intro 24.5 s, ~1/3 fewer graphics, no confetti/bowl | caption hook "Wait for the Aaron Rodgers line" + POV cover | cov_N1_studio_pov | PENDING (Metricool id 479308447, QA 84) |
+Next: fix remaining flags (controller and mouse/Mac near edges, opaque cheese), then rework mid/late cuts (Heat/Gucci cutouts on face, plain hook).
