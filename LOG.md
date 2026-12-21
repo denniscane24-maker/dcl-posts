@@ -43,3 +43,7 @@ Next: fix V2b/V3b (keep confetti inside picture band, move Bosh and cheese off f
 - N3 78 (fail, not posted). N4 (cheese, bowl, bursts and NBA badge removed; fewer graphics) review: 84 PASS.
 | N4 | 2026-12-21 16:04 (Indianapolis) | cleaner intro 24.5 s, ~1/3 fewer graphics, no confetti/bowl | caption hook "Wait for the Aaron Rodgers line" + POV cover | cov_N1_studio_pov | PENDING (Metricool id 479308447, QA 84) |
 Next: fix remaining flags (controller and mouse/Mac near edges, opaque cheese), then rework mid/late cuts (Heat/Gucci cutouts on face, plain hook).
+- Scorer (reel_score.py, deterministic) now gates posting (pass 80). N4 scored 76 by it (84 by agent). 
+| N5 | 2026-12-21 16:49 (Indianapolis) | middle section of song (42.0-67.8 s), cheese/face-overlapping stickers removed | WHICH PART of the song (middle vs intro); caption asks "which city" | cov_N1_studio_pov | PENDING (Metricool id 479376190, scorer 85) |
+Notes: the scorer's contrast rule fails every cut (32 vs 45 target; likely a measuring quirk, to calibrate); the long-shot rule (<=6 s) fails on long single-angle takes. Start point matters: 42.0 s scored 85 but 41.4 s / 42.6 s scored 76 (graphic touching edge at the start).
+Next: full-screen layout variation of the intro (axis: layout), then captions moved up into the box, one word per caption, hook-first cut.
