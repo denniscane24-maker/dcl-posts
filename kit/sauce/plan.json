@@ -1,0 +1,613 @@
+{
+ "name": "sauce_story_v1",
+ "T": 41.933333333333316,
+ "out": "@D/Compilations (AI draft)/sauce_story_v1.mp4",
+ "segs": [
+  {
+   "src": "@D/downloads 1 year/Recording TV OFF Remix! (Ketchup Not Mustard).mp4",
+   "ss": 791.2666666666667,
+   "ass_": 791.2666666666667,
+   "d": 1.6666666666666667,
+   "crop": "666:376:24:104",
+   "sharp": false,
+   "split": null,
+   "gain": -1,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 824.6333333333333,
+   "ass_": 824.6333333333333,
+   "d": 1.7,
+   "crop": "720:404:0:60",
+   "sharp": false,
+   "split": "@T/broll/kendrick/02.jpg",
+   "gain": -7,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 826.3333333333334,
+   "ass_": 826.3333333333334,
+   "d": 1.5333333333333334,
+   "crop": "654:368:30:71",
+   "sharp": false,
+   "split": null,
+   "gain": -7,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 827.8666666666667,
+   "ass_": 827.8666666666667,
+   "d": 0.6333333333333333,
+   "crop": "720:404:0:690",
+   "sharp": false,
+   "split": null,
+   "gain": -7,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 828.5,
+   "ass_": 828.5,
+   "d": 2.0,
+   "crop": "686:386:15:66",
+   "sharp": false,
+   "split": null,
+   "gain": -7,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 858.6666666666666,
+   "ass_": 858.6666666666666,
+   "d": 1.7333333333333334,
+   "crop": "642:362:35:73",
+   "sharp": false,
+   "split": null,
+   "gain": -2,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 863.0,
+   "ass_": 861.6,
+   "d": 1.7,
+   "crop": "236:132:107:478",
+   "sharp": true,
+   "split": null,
+   "gain": -12,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 866.2333333333333,
+   "ass_": 866.2333333333333,
+   "d": 1.6666666666666667,
+   "crop": "686:386:15:66",
+   "sharp": false,
+   "split": null,
+   "gain": -6,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 867.9,
+   "ass_": 867.9,
+   "d": 1.0333333333333334,
+   "crop": "720:404:0:60",
+   "sharp": false,
+   "split": "@T/broll/kendrick/01.jpg",
+   "gain": -6,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 927.1333333333333,
+   "ass_": 927.1333333333333,
+   "d": 2.2333333333333334,
+   "crop": "720:404:0:60",
+   "sharp": false,
+   "split": null,
+   "gain": -6,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 1011.4,
+   "ass_": 1011.4,
+   "d": 1.1333333333333333,
+   "crop": "686:386:15:66",
+   "sharp": false,
+   "split": null,
+   "gain": -8,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 1012.5333333333333,
+   "ass_": 1012.5333333333333,
+   "d": 1.1666666666666667,
+   "crop": "686:386:15:66",
+   "sharp": false,
+   "split": null,
+   "gain": -8,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 1531.8666666666666,
+   "ass_": 1531.8666666666666,
+   "d": 2.6,
+   "crop": "720:404:0:60",
+   "sharp": false,
+   "split": null,
+   "gain": -5,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 1536.4666666666667,
+   "ass_": 1536.4666666666667,
+   "d": 3.6333333333333333,
+   "crop": "654:368:30:71",
+   "sharp": false,
+   "split": null,
+   "gain": -4,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
+   "ss": 1584.6,
+   "ass_": 1584.6,
+   "d": 1.4,
+   "crop": "236:132:107:459",
+   "sharp": true,
+   "split": null,
+   "gain": -12,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mayo over Mustard, TV OFF Remix! (Studio Session).mp4",
+   "ss": 2063.3,
+   "ass_": 2063.3,
+   "d": 3.6,
+   "crop": "692:390:13:64",
+   "sharp": false,
+   "split": null,
+   "gain": 0,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Recording TV OFF Remix! (Ketchup Not Mustard).mp4",
+   "ss": 807.2333333333333,
+   "ass_": 807.2333333333333,
+   "d": 1.2666666666666666,
+   "crop": "686:386:15:101",
+   "sharp": false,
+   "split": null,
+   "gain": -3,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Recording TV OFF Remix! (Ketchup Not Mustard).mp4",
+   "ss": 808.5,
+   "ass_": 808.5,
+   "d": 1.6,
+   "crop": "642:362:35:108",
+   "sharp": false,
+   "split": null,
+   "gain": -1,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Recording TV OFF Remix! (Ketchup Not Mustard).mp4",
+   "ss": 811.6666666666666,
+   "ass_": 811.6666666666666,
+   "d": 1.4,
+   "crop": "600:338:54:115",
+   "sharp": false,
+   "split": null,
+   "gain": -2,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Recording TV OFF Remix! (Ketchup Not Mustard).mp4",
+   "ss": 250.86666666666667,
+   "ass_": 250.86666666666667,
+   "d": 0.9333333333333333,
+   "crop": "720:404:0:60",
+   "sharp": false,
+   "split": null,
+   "gain": -3,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Recording TV OFF Remix! (Ketchup Not Mustard).mp4",
+   "ss": 251.8,
+   "ass_": 251.8,
+   "d": 1.8,
+   "crop": "686:386:15:66",
+   "sharp": false,
+   "split": null,
+   "gain": -1,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mayo over Mustard, TV OFF Remix! (Studio Session).mp4",
+   "ss": 1537.7666666666667,
+   "ass_": 1537.7666666666667,
+   "d": 1.9333333333333333,
+   "crop": "720:404:0:60",
+   "sharp": false,
+   "split": null,
+   "gain": 1,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mayo over Mustard, TV OFF Remix! (Studio Session).mp4",
+   "ss": 1539.9,
+   "ass_": 1539.9,
+   "d": 2.1666666666666665,
+   "crop": "642:362:35:73",
+   "sharp": false,
+   "split": null,
+   "gain": 1,
+   "hx": 140
+  },
+  {
+   "src": "bb.mp4",
+   "ss": 0.0,
+   "ass_": 0.0,
+   "d": 1.4,
+   "crop": "1028:580:23:8",
+   "sharp": false,
+   "split": null,
+   "gain": -2,
+   "hx": 140
+  }
+ ],
+ "words": [
+  [
+   0.0,
+   "SPICY"
+  ],
+  [
+   0.12,
+   "MAYO!"
+  ],
+  [
+   1.673,
+   "imagine"
+  ],
+  [
+   1.905,
+   "if"
+  ],
+  [
+   2.253,
+   "Kendrick"
+  ],
+  [
+   2.469,
+   "went"
+  ],
+  [
+   2.793,
+   "switch"
+  ],
+  [
+   2.945,
+   "that"
+  ],
+  [
+   3.097,
+   "beat"
+  ],
+  [
+   3.373,
+   "instead"
+  ],
+  [
+   3.637,
+   "of"
+  ],
+  [
+   4.033,
+   "mustard"
+  ],
+  [
+   4.513,
+   "he"
+  ],
+  [
+   4.665,
+   "went"
+  ],
+  [
+   5.533,
+   "KETCHUP!"
+  ],
+  [
+   7.533,
+   "HONEY"
+  ],
+  [
+   7.653,
+   "MUSTARD!"
+  ],
+  [
+   11.003,
+   "yeah"
+  ],
+  [
+   11.683,
+   "what's"
+  ],
+  [
+   11.907,
+   "wrong"
+  ],
+  [
+   12.243,
+   "with"
+  ],
+  [
+   12.399,
+   "honey"
+  ],
+  [
+   12.633,
+   "mustard"
+  ],
+  [
+   13.063,
+   "Kendrick?"
+  ],
+  [
+   13.733,
+   "okay"
+  ],
+  [
+   14.413,
+   "mayo"
+  ],
+  [
+   14.525,
+   "or"
+  ],
+  [
+   14.693,
+   "honey"
+  ],
+  [
+   15.029,
+   "mustard"
+  ],
+  [
+   15.533,
+   "chat?"
+  ],
+  [
+   15.96,
+   "hey"
+  ],
+  [
+   16.4,
+   "hey"
+  ],
+  [
+   16.66,
+   "hey"
+  ],
+  [
+   17.033,
+   "MAYO!"
+  ],
+  [
+   18.253,
+   "instead"
+  ],
+  [
+   18.613,
+   "of"
+  ],
+  [
+   19.153,
+   "mustard"
+  ],
+  [
+   19.613,
+   "I"
+  ],
+  [
+   19.845,
+   "scream"
+  ],
+  [
+   20.193,
+   "mayo"
+  ],
+  [
+   20.813,
+   "this"
+  ],
+  [
+   21.021,
+   "is"
+  ],
+  [
+   21.333,
+   "genius"
+  ],
+  [
+   22.083,
+   "chat"
+  ],
+  [
+   22.433,
+   "you"
+  ],
+  [
+   22.689,
+   "guys"
+  ],
+  [
+   23.073,
+   "are"
+  ],
+  [
+   23.329,
+   "f***ing"
+  ],
+  [
+   23.713,
+   "geniuses"
+  ],
+  [
+   25.833,
+   "should"
+  ],
+  [
+   26.06,
+   "it"
+  ],
+  [
+   26.287,
+   "be"
+  ],
+  [
+   26.683,
+   "mayo"
+  ],
+  [
+   27.133,
+   "or"
+  ],
+  [
+   27.623,
+   "spicy"
+  ],
+  [
+   28.347,
+   "mayo?"
+  ],
+  [
+   29.44,
+   "hey"
+  ],
+  [
+   30.08,
+   "hey"
+  ],
+  [
+   30.28,
+   "hey"
+  ],
+  [
+   30.7,
+   "SPICY"
+  ],
+  [
+   30.82,
+   "MAYO!"
+  ],
+  [
+   32.333,
+   "why"
+  ],
+  [
+   32.515,
+   "was"
+  ],
+  [
+   32.696,
+   "that"
+  ],
+  [
+   33.013,
+   "spicy?"
+  ],
+  [
+   33.743,
+   "hey"
+  ],
+  [
+   34.103,
+   "hey"
+  ],
+  [
+   34.423,
+   "hey"
+  ],
+  [
+   34.633,
+   "SRIRACHA!"
+  ],
+  [
+   36.467,
+   "did"
+  ],
+  [
+   36.627,
+   "you"
+  ],
+  [
+   36.787,
+   "hear"
+  ],
+  [
+   37.067,
+   "the"
+  ],
+  [
+   37.413,
+   "mayo"
+  ],
+  [
+   37.76,
+   "part?"
+  ],
+  [
+   38.397,
+   "that"
+  ],
+  [
+   38.509,
+   "sh*t"
+  ],
+  [
+   38.621,
+   "went"
+  ],
+  [
+   38.817,
+   "nuts"
+  ],
+  [
+   39.037,
+   "on"
+  ],
+  [
+   39.367,
+   "TikTok"
+  ],
+  [
+   39.767,
+   "for"
+  ],
+  [
+   39.971,
+   "no"
+  ],
+  [
+   40.176,
+   "reason"
+  ],
+  [
+   40.533,
+   "SRIRACHA!"
+  ]
+ ]
+}
