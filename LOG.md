@@ -53,3 +53,4 @@ Scorer recalibrated (solidity now = share of strongly different overlay pixels):
 Tools added: find_segments.py (lyric-timing segment ranker), short_factory.py layout "wide", yt-dlp installed in the scratch venv. Metricool has no delete tool; old posts must be deleted by the user in the planner.
 | W4 | 2026-12-21 20:40 | 16:9, captions in box, INTRO 0-24 s | segment (intro) | cov_adlibs_zoom2 | PENDING 479607561, scorer 93 |
 | W5 | 2026-12-21 20:52 | 16:9, captions in box, fast-flow segment 15.6-39 s | segment | cov_adlibs_zoom1 | PENDING 479627443, scorer 100 |
+| R1 | 2026-12-21 22:00 | hook-first: starts on "YEAH F**K AARON RODGERS" (1.66-24 s), 16:9, captions in box | hook-first cut | cov_adlibs_zoom3 | PENDING 479686221, scorer 93 |
