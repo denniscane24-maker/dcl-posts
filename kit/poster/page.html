@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dennis Cayne poster</title>
+<style>
+@font-face{font-family:Marker;src:url(/marker.ttf)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ffd60a;color:#111;font:17px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,52px) max(16px,4vw) 64px}
+h1{font:400 clamp(38px,6vw,64px)/1.02 Marker,Impact,sans-serif;margin:0 0 6px}
+h2{font:400 34px/1.1 Marker,Impact,sans-serif;margin:52px 0 14px}
+.lead{margin:0 0 26px;font-size:19px;max-width:56ch}
+#say{display:none;margin:0 0 20px;padding:14px 18px;border-radius:14px;background:#111;color:#fff;font-weight:600}
+#say.bad{background:#b3001b}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.app{border-radius:26px;color:#fff;padding:26px 24px 24px}
+#instagram{background:#c2185b}#youtube{background:#d50000}#tiktok{background:#111}
+.app h3{font:400 34px/1 Marker,Impact,sans-serif;margin:0 0 8px}
+.app p{margin:0 0 18px;min-height:3em}
+button,.btn{font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;border:0;border-radius:14px;padding:15px 18px;min-height:48px;cursor:pointer;background:#fff;color:#111;text-decoration:none;display:inline-block;text-align:center}
+.big{width:100%;font-size:20px;padding:19px}
+.plain{background:transparent;color:inherit;text-decoration:underline;padding:12px 8px;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #4db5ff;outline-offset:2px}
+.on .big{display:none}.on .who{font-weight:700;font-size:20px}
+ol{margin:20px 0 0;padding:0;list-style:none;counter-reset:n;display:none}
+.open ol{display:block}.open .big.start{display:none}
+li{counter-increment:n;border-top:2px solid #ffffff55;padding:16px 0 16px 32px;position:relative}
+li::before{content:counter(n);font:400 26px/1 Marker,Impact,sans-serif;position:absolute;left:0;top:18px}
+li span{display:block}li .btn{margin:10px 6px 0 0;padding:12px 16px}li label:first-child{margin-top:0}
+label{display:block;font-weight:600;margin-top:10px}
+input{width:100%;font:16px/1.3 ui-monospace,Menlo,monospace;padding:13px;border-radius:12px;border:2px solid #fff;margin-top:5px;background:#fff;color:#111}
+code{background:#ffffff2e;padding:2px 6px;border-radius:6px;font-size:13px;white-space:nowrap}
+.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.post{background:#fff;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.post video{width:100%;aspect-ratio:9/16;max-height:340px;object-fit:contain;background:#111;border-radius:14px}
+.post b{line-height:1.25}.post small{font-size:14px;color:#444;overflow-wrap:anywhere}
+.post .row{display:flex;gap:8px;margin-top:auto}.post button{background:#111;color:#fff;flex:1}.post button.plain{background:transparent;color:#111;flex:none}
+.empty{background:#fff;border-radius:22px;padding:26px;max-width:60ch}
+.rules{margin:30px 0 0;max-width:70ch}
+@media(max-width:860px){.apps{grid-template-columns:minmax(0,1fr)}.app p{min-height:0}}
+</style></head><body><main>
+<h1>Connect your apps</h1>
+<p class="lead">Do each one once. This Mac remembers them, and your codes never leave it except to sign in to that app.</p>
+<div id="say" role="status"></div>
+<div class="apps">
+<section class="app" id="instagram"><h3>Instagram</h3><p class="who">Reels and trial reels.</p><button class="big start" id="c-ig">Connect your Instagram</button>
+<ol><li><span>Open Meta's page and make an app. Pick the choice for <b>managing Instagram content</b>.</span><a class="btn" target="_blank" rel="noreferrer" href="https://developers.facebook.com/apps/creation/">Open Meta</a></li>
+<li><span>In the app, open <b>Instagram</b>, then <b>API setup with Instagram login</b>. Add your account, press <b>Generate token</b> and sign in.</span></li>
+<li><label for="ig-token">Paste the token</label><input id="ig-token" type="password" autocomplete="off" spellcheck="false"><button class="big" id="s-ig" style="margin-top:12px">Connect</button></li></ol></section>
+<section class="app" id="youtube"><h3>YouTube</h3><p class="who">Shorts, posted public with your cover.</p><button class="big start" id="c-yt">Connect your YouTube</button>
+<ol><li><span>Make a project, then turn on YouTube for it.</span><a class="btn" target="_blank" rel="noreferrer" href="https://console.cloud.google.com/projectcreate">Make project</a> <a class="btn" target="_blank" rel="noreferrer" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com">Turn on YouTube</a></li>
+<li><span>Fill in the sign-in screen: your app name, your email, <b>External</b>. Then under <b>Audience</b> press <b>Publish app</b>, or Google signs you out every 7 days.</span><a class="btn" target="_blank" rel="noreferrer" href="https://console.cloud.google.com/auth/overview">Open sign-in screen</a></li>
+<li><span>Make a client. Type: <b>Desktop app</b>.</span><a class="btn" target="_blank" rel="noreferrer" href="https://console.cloud.google.com/auth/clients/create">Make client</a></li>
+<li><label for="yt-client">Client ID</label><input id="yt-client" autocomplete="off" spellcheck="false"><label for="yt-secret">Client secret</label><input id="yt-secret" type="password" autocomplete="off"><button class="big" id="s-yt" style="margin-top:12px">Sign in with Google</button><span style="margin-top:10px">Google will say it hasn't checked this app. It's yours: press <b>Advanced</b>, then <b>Go to</b> your app.</span></li></ol></section>
+<section class="app" id="tiktok"><h3>TikTok</h3><p class="who">Lands in your TikTok inbox. You tap Post.</p><button class="big start" id="c-tt">Connect your TikTok</button>
+<ol><li><span>Make an app and switch it to <b>Sandbox</b>. Add your own TikTok under <b>Target users</b>.</span><a class="btn" target="_blank" rel="noreferrer" href="https://developers.tiktok.com/apps">Open TikTok</a></li>
+<li><span>Add <b>Login Kit</b> (Desktop) and <b>Content Posting API</b>. For the redirect address use <code id="back"></code></span></li>
+<li><label for="tt-client">Client key</label><input id="tt-client" autocomplete="off" spellcheck="false"><label for="tt-secret">Client secret</label><input id="tt-secret" type="password" autocomplete="off"><button class="big" id="s-tt" style="margin-top:12px">Sign in with TikTok</button></li></ol></section>
+</div>
+<h2>Up next</h2><div id="queue"></div>
+<p class="rules">Trial reels go out by themselves once they pass the checks. Everything else waits for you to press Post it. Never more than 3 a day on one app, at least 3 hours apart, between 9 in the morning and 10 at night.</p>
+</main><script>
+{const K="__KEY__",$=i=>document.getElementById(i),A={instagram:["ig",{on:"Reels and trial reels."}],youtube:["yt",{on:"Shorts, posted public with your cover."}],tiktok:["tt",{on:"Lands in your TikTok inbox. You tap Post."}]};
+const names={ig_trial:"Instagram trial reel",ig_reel:"Instagram Reel",youtube:"YouTube Short",tiktok:"TikTok"},states={waiting:"Waiting for you",ready:"Approved, goes out at the next free slot",sending:"Posting now",posted:"Posted",failed:"Did not go out",skipped:"Skipped"};
+const say=(t,bad)=>{$("say").textContent=t;$("say").className=bad?"bad":"";$("say").style.display=t?"block":"none";if(t)scrollTo({top:0})};
+const post=async(u,b)=>{const r=await fetch(u,{method:"POST",headers:{"X-Key":K},body:JSON.stringify(b)}),j=await r.json();if(j.bad||!r.ok)throw Error(j.bad||"Reload this page and try again");return j};
+const run=async(btn,f)=>{const t=btn.textContent;btn.disabled=true;btn.textContent="One moment...";try{await f()}catch(e){say(e.message,1)}btn.disabled=false;btn.textContent=t};
+$("back").textContent=location.origin.replace("127.0.0.1","localhost")+"/back/tiktok/";
+for(const a in A){const s=$(a),p=A[a][0];$("c-"+p).onclick=()=>s.classList.add("open")}
+$("s-ig").onclick=e=>run(e.target,async()=>{await post("/instagram",{token:$("ig-token").value});$("ig-token").value="";say("Instagram is connected.");draw()});
+for(const [a,p] of [["youtube","yt"],["tiktok","tt"]])$("s-"+p).onclick=e=>run(e.target,async()=>{await post("/"+a,{client:$(p+"-client").value,secret:$(p+"-secret").value});location.href="/go/"+a+"?k="+K});
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};let last="";
+const draw=async()=>{let j;try{j=await(await fetch("/state")).json()}catch{return say("The poster is not running on this Mac. Open “DCL Poster” on the Desktop.",1)}
+for(const a in A){const s=$(a),v=j.apps[a],w=s.querySelector(".who");s.classList.toggle("on",v.connected);w.textContent=v.connected?"Connected as "+v.name:A[a][1].on;let d=s.querySelector(".off");if(v.connected){s.classList.remove("open");if(!d){d=el("button","Disconnect","plain off");d.onclick=()=>run(d,async()=>{await post("/forget",{app:a});say("");draw()});s.append(d)}}else if(d)d.remove()}
+const sig=JSON.stringify(j.queue);if(sig===last)return;last=sig;const q=$("queue");q.textContent="";
+if(!j.queue.length){q.className="";q.append(el("p","Nothing waiting. New videos show up here with their title and hashtags.","empty"));return}q.className="queue";
+for(const x of j.queue.slice().reverse()){const c=el("article",null,"post"),v=el("video");v.src="/video/"+x.id;v.controls=true;v.preload="metadata";c.append(v,el("b",names[x.to]+": "+(x.title||"")),el("small",x.caption),el("small",states[x.state]+(x.result?". "+x.result:"")));
+if(["waiting","ready","failed"].includes(x.state)){const r=el("div",null,"row"),y=el("button",x.state==="failed"?"Try again":"Post it"),n=el("button","Skip","plain");y.onclick=()=>run(y,async()=>{await post("/now",{id:x.id});setTimeout(draw,600)});n.onclick=()=>run(n,async()=>{await post("/skip",{id:x.id});draw()});r.append(y,n);c.append(r)}q.append(c)}};
+const p=new URLSearchParams(location.search);if(p.get("bad"))say(p.get("bad"),1);if(p.get("ok")&&A[p.get("ok")])say({youtube:"YouTube",tiktok:"TikTok"}[p.get("ok")]+" is connected.");if(location.search)history.replaceState(0,"","/");
+draw();setInterval(draw,5000)}
+</script></body></html>
