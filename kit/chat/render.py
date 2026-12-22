@@ -5,7 +5,7 @@ def run(c):
     r = subprocess.run(c, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
     if r.returncode: print(" ".join(c)[:300], r.stderr[-700:]); os._exit(1)
 def seg(kv):
-    k, s = kv; d = s["d"]; v = "[0:v]fps=30,crop=%s,scale=%s,setsar=1%s" % (s["crop"], "1080:608:flags=lanczos", ",unsharp=5:5:0.6" if s["sharp"] else "")
+    k, s = kv; d = s["d"]; v = "[0:v]" + ("trim=end_frame=1,loop=loop=-1:size=1:start=0,setpts=N/30/TB," if s.get("still") else "") + "fps=30,crop=%s,scale=%s,setsar=1%s" % (s["crop"], "1080:608:flags=lanczos", ",unsharp=5:5:0.6" if s["sharp"] else "")
     if s["split"]:
         v = "[0:v]fps=30,crop=360:405:%d:%s,scale=540:608:flags=lanczos,setsar=1[r];[2:v]scale=540:608:force_original_aspect_ratio=increase,crop=540:608:(iw-540)/2:(ih-608)*0.12,fps=30,setsar=1[l];[l][r]hstack" % (s["hx"], s["crop"].split(":")[3])
     c = [F, "-v", "error", "-y", "-ss", "%.4f" % s["ss"], "-i", s.get("vsrc", s["src"]), "-ss", "%.4f" % s["ass_"], "-t", "%.4f" % d, "-i", s["src"]] + (["-loop", "1", "-i", s["split"]] if s["split"] else [])
