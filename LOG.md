@@ -57,3 +57,4 @@ Tools added: find_segments.py (lyric-timing segment ranker), short_factory.py la
 | R1 (fixed) | 22:00 | updated: photo card now inside the 16:9 box (was on the black), laugh emoji in caption | animation placement | cov_adlibs_zoom3 | PENDING 479700880 |
 | Q1 | 2026-12-21 22:36 | QUALITY cut: Rodgers hook, ONE word at a time, laughing emoji title, cards inside box | words/caption=1 + emoji | cov_adlibs_zoom2 | PENDING 479709255, scorer 93 |
 NOTE: W1/W3/W4/W5 were rendered BEFORE the card-placement fix; W4/W5 may show photo cards on the black area.
+| Q1-all | 2026-12-21 23:05 | Q1 posted as normal Instagram Reel + TikTok + YouTube Short (user OK: "just do it", no 10k rule) | all-platform launch | cov_adlibs_zoom2 | PENDING 479725070 (Q1 trial 479709255 also pending) |
