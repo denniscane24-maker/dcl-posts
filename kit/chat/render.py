@@ -4,7 +4,7 @@ H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); P = json.loads(open
 def run(c):
     r = subprocess.run(c, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
     if r.returncode: print(" ".join(c)[:300], r.stderr[-700:]); os._exit(1)
-def level(s, d, goal=-15.0, ride=.8):
+def level(s, d, goal=-11.5, ride=.8):
     """rides the volume so whispered and shouted clips end up equally loud (a shout stays a little louder): gain drawn as points every 0.1 s"""
     import numpy as np
     x = np.frombuffer(subprocess.run([F, "-v", "error", "-ss", "%.4f" % s["ass_"], "-t", "%.4f" % d, "-i", s["src"], "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], stdout=subprocess.PIPE).stdout, np.float32); q = 640; e = np.array([20*np.log10(x[i:i+q].std()+1e-5) for i in range(0, len(x)-q+1, q)])
