@@ -1,7 +1,7 @@
 {
- "name": "sauce_story_v1",
- "T": 43.033333333333324,
- "out": "@D/Compilations (AI draft)/sauce_story_v1.mp4",
+ "name": "sauce_story_v2",
+ "T": 36.43333333333334,
+ "out": "@D/Compilations (AI draft)/sauce_story_v2.mp4",
  "segs": [
   {
    "src": "@D/downloads 1 year/Recording TV OFF Remix! (Ketchup Not Mustard).mp4",
@@ -51,7 +51,7 @@
    "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
    "ss": 828.5,
    "ass_": 828.5,
-   "d": 2.7,
+   "d": 1.8,
    "crop": "686:386:15:66",
    "sharp": false,
    "split": null,
@@ -137,20 +137,9 @@
   },
   {
    "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
-   "ss": 1531.8666666666666,
-   "ass_": 1531.8666666666666,
-   "d": 2.6,
-   "crop": "720:404:0:60",
-   "sharp": false,
-   "split": null,
-   "gain": -5,
-   "hx": 140
-  },
-  {
-   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
-   "ss": 1536.4666666666667,
-   "ass_": 1536.4666666666667,
-   "d": 3.6333333333333333,
+   "ss": 1537.7333333333333,
+   "ass_": 1537.7333333333333,
+   "d": 2.3666666666666667,
    "crop": "654:368:30:71",
    "sharp": false,
    "split": null,
@@ -158,21 +147,32 @@
    "hx": 140
   },
   {
-   "src": "@D/downloads 1 year/Mixing Song, TV OFF Remix!.mp4",
-   "ss": 1584.6,
-   "ass_": 1584.6,
-   "d": 1.4,
-   "crop": "236:132:107:458",
-   "sharp": true,
+   "src": "@D/downloads 1 year/Mayo over Mustard, TV OFF Remix! (Studio Session).mp4",
+   "ss": 1537.7666666666667,
+   "ass_": 1537.7666666666667,
+   "d": 1.9333333333333333,
+   "crop": "720:404:0:60",
+   "sharp": false,
    "split": null,
-   "gain": -70,
+   "gain": 1,
    "hx": 140
   },
   {
    "src": "@D/downloads 1 year/Mayo over Mustard, TV OFF Remix! (Studio Session).mp4",
-   "ss": 2063.3,
-   "ass_": 2063.3,
-   "d": 3.6,
+   "ss": 1539.9,
+   "ass_": 1539.9,
+   "d": 2.1666666666666665,
+   "crop": "642:362:35:73",
+   "sharp": false,
+   "split": null,
+   "gain": 1,
+   "hx": 140
+  },
+  {
+   "src": "@D/downloads 1 year/Mayo over Mustard, TV OFF Remix! (Studio Session).mp4",
+   "ss": 2063.733333333333,
+   "ass_": 2063.733333333333,
+   "d": 3.1666666666666665,
    "crop": "692:390:13:64",
    "sharp": false,
    "split": null,
@@ -232,28 +232,6 @@
    "sharp": false,
    "split": null,
    "gain": -1,
-   "hx": 140
-  },
-  {
-   "src": "@D/downloads 1 year/Mayo over Mustard, TV OFF Remix! (Studio Session).mp4",
-   "ss": 1537.7666666666667,
-   "ass_": 1537.7666666666667,
-   "d": 1.9333333333333333,
-   "crop": "720:404:0:60",
-   "sharp": false,
-   "split": null,
-   "gain": 1,
-   "hx": 140
-  },
-  {
-   "src": "@D/downloads 1 year/Mayo over Mustard, TV OFF Remix! (Studio Session).mp4",
-   "ss": 1539.9,
-   "ass_": 1539.9,
-   "d": 2.1666666666666665,
-   "crop": "642:362:35:73",
-   "sharp": false,
-   "split": null,
-   "gain": 1,
    "hx": 140
   },
   {
@@ -330,283 +308,247 @@
    "KETCHUP!"
   ],
   [
-   8.233,
+   7.333,
    "HONEY"
   ],
   [
-   8.353,
+   7.453,
    "MUSTARD!"
   ],
   [
-   11.703,
+   10.803,
    "yeah"
   ],
   [
-   12.383,
+   11.483,
    "what's"
   ],
   [
-   12.607,
+   11.707,
    "wrong"
   ],
   [
-   12.943,
+   12.043,
    "with"
   ],
   [
-   13.099,
+   12.199,
    "honey"
   ],
   [
-   13.333,
+   12.433,
    "mustard"
   ],
   [
-   13.763,
+   12.863,
    "Kendrick?"
   ],
   [
-   14.433,
+   13.533,
    "okay"
   ],
   [
-   15.113,
+   14.213,
    "mayo"
   ],
   [
-   15.225,
+   14.325,
    "or"
   ],
   [
-   15.393,
+   14.493,
    "honey"
   ],
   [
-   15.729,
+   14.829,
    "mustard"
   ],
   [
-   16.233,
+   15.333,
    "chat?"
   ],
   [
-   16.66,
+   15.76,
    "hey"
   ],
   [
-   17.1,
+   16.2,
    "hey"
   ],
   [
-   17.36,
+   16.46,
    "hey"
   ],
   [
-   17.867,
+   16.967,
    "MAYO!"
   ],
   [
-   19.153,
-   "instead"
-  ],
-  [
-   19.513,
-   "of"
-  ],
-  [
-   20.053,
-   "mustard"
-  ],
-  [
-   20.513,
-   "I"
-  ],
-  [
-   20.745,
-   "scream"
-  ],
-  [
-   21.093,
-   "mayo"
-  ],
-  [
-   21.713,
-   "this"
-  ],
-  [
-   21.921,
-   "is"
-  ],
-  [
-   22.233,
-   "genius"
-  ],
-  [
-   22.983,
+   18.217,
    "chat"
   ],
   [
-   23.333,
+   18.567,
    "you"
   ],
   [
-   23.589,
+   18.823,
    "guys"
   ],
   [
-   23.973,
+   19.207,
    "are"
   ],
   [
-   24.229,
+   19.463,
    "f***ing"
   ],
   [
-   24.613,
+   19.847,
    "geniuses"
   ],
   [
-   26.733,
-   "should"
-  ],
-  [
-   26.96,
-   "it"
-  ],
-  [
-   27.187,
-   "be"
-  ],
-  [
-   27.583,
-   "mayo"
-  ],
-  [
-   28.033,
-   "or"
-  ],
-  [
-   28.933,
-   "spicy"
-  ],
-  [
-   29.493,
-   "mayo?"
-  ],
-  [
-   30.34,
-   "hey"
-  ],
-  [
-   30.98,
-   "hey"
-  ],
-  [
-   31.18,
-   "hey"
-  ],
-  [
-   31.8,
-   "SPICY"
-  ],
-  [
-   31.92,
-   "MAYO!"
-  ],
-  [
-   33.333,
-   "why"
-  ],
-  [
-   33.515,
-   "was"
-  ],
-  [
-   33.696,
-   "that"
-  ],
-  [
-   34.013,
-   "spicy?"
-  ],
-  [
-   34.743,
-   "hey"
-  ],
-  [
-   35.103,
-   "hey"
-  ],
-  [
-   35.423,
-   "hey"
-  ],
-  [
-   35.767,
-   "SRIRACHA!"
-  ],
-  [
-   37.567,
+   20.6,
    "did"
   ],
   [
-   37.727,
+   20.76,
    "you"
   ],
   [
-   37.887,
+   20.92,
    "hear"
   ],
   [
-   38.167,
+   21.2,
    "the"
   ],
   [
-   38.513,
+   21.547,
    "mayo"
   ],
   [
-   38.86,
+   21.893,
    "part?"
   ],
   [
-   39.497,
+   22.53,
    "that"
   ],
   [
-   39.609,
+   22.642,
    "sh*t"
   ],
   [
-   39.721,
+   22.754,
    "went"
   ],
   [
-   39.917,
+   22.95,
    "nuts"
   ],
   [
-   40.137,
+   23.17,
    "on"
   ],
   [
-   40.467,
+   23.5,
    "TikTok"
   ],
   [
-   40.867,
+   23.9,
    "for"
   ],
   [
-   41.071,
+   24.104,
    "no"
   ],
   [
-   41.276,
+   24.309,
    "reason"
   ],
   [
-   41.633,
+   24.683,
+   "should"
+  ],
+  [
+   24.79,
+   "it"
+  ],
+  [
+   24.897,
+   "be"
+  ],
+  [
+   25.083,
+   "mayo"
+  ],
+  [
+   25.533,
+   "or"
+  ],
+  [
+   26.433,
+   "spicy"
+  ],
+  [
+   26.993,
+   "mayo?"
+  ],
+  [
+   27.84,
+   "hey"
+  ],
+  [
+   28.48,
+   "hey"
+  ],
+  [
+   28.68,
+   "hey"
+  ],
+  [
+   29.3,
+   "SPICY"
+  ],
+  [
+   29.42,
+   "MAYO!"
+  ],
+  [
+   30.833,
+   "why"
+  ],
+  [
+   31.015,
+   "was"
+  ],
+  [
+   31.196,
+   "that"
+  ],
+  [
+   31.513,
+   "spicy?"
+  ],
+  [
+   32.243,
+   "hey"
+  ],
+  [
+   32.603,
+   "hey"
+  ],
+  [
+   32.923,
+   "hey"
+  ],
+  [
+   33.267,
+   "SRIRACHA!"
+  ],
+  [
+   35.033,
    "SRIRACHA!"
   ]
  ]

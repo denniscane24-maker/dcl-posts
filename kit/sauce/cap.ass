@@ -13,58 +13,51 @@ Dialogue: 1,0:00:00.00,0:00:01.67,S,,0,0,0,,{\an5\pos(540,1161)\fs136\c&H4B8AF5&
 Dialogue: 0,0:00:01.67,0:00:02.25,L,,0,0,0,,IMAGINE IF
 Dialogue: 0,0:00:02.25,0:00:02.79,L,,0,0,0,,KENDRICK WENT
 Dialogue: 0,0:00:02.79,0:00:03.36,L,,0,0,0,,SWITCH THAT BEAT
-Dialogue: 1,0:00:01.67,0:00:03.37,T,,0,0,0,,{\an7\pos(28,678)}HOW IT STARTED
+Dialogue: 1,0:00:01.67,0:00:03.37,T,,0,0,0,,{\an7\pos(28,678)}KENDRICK: "MUSTARD!"
 Dialogue: 0,0:00:03.37,0:00:04.03,L,,0,0,0,,INSTEAD OF
 Dialogue: 0,0:00:04.03,0:00:04.51,L,,0,0,0,,MUSTARD
 Dialogue: 0,0:00:04.51,0:00:04.89,L,,0,0,0,,HE WENT
 Dialogue: 1,0:00:05.53,0:00:07.03,S,,0,0,0,,{\an5\pos(540,1161)\fs165\c&H2C14D0&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1500,\fscx110\fscy110)}KETCHUP!
-Dialogue: 1,0:00:08.23,0:00:09.97,S,,0,0,0,,{\an5\pos(540,1161)\fs107\c&H00A8F0&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1733,\fscx110\fscy110)}HONEY MUSTARD!
-Dialogue: 1,0:00:09.97,0:00:11.67,T,,0,0,0,,{\an7\pos(28,678)}THEN CHAT TYPED THIS
-Dialogue: 0,0:00:11.70,0:00:12.38,L,,0,0,0,,YEAH
-Dialogue: 0,0:00:12.38,0:00:12.94,L,,0,0,0,,WHAT'S WRONG
-Dialogue: 0,0:00:12.94,0:00:13.33,L,,0,0,0,,WITH HONEY
-Dialogue: 0,0:00:13.33,0:00:13.76,L,,0,0,0,,MUSTARD
-Dialogue: 0,0:00:13.76,0:00:14.37,L,,0,0,0,,KENDRICK?
-Dialogue: 0,0:00:14.43,0:00:15.11,L,,0,0,0,,OKAY
-Dialogue: 0,0:00:15.11,0:00:15.39,L,,0,0,0,,MAYO OR
-Dialogue: 0,0:00:15.39,0:00:16.23,L,,0,0,0,,HONEY MUSTARD
-Dialogue: 0,0:00:16.23,0:00:16.59,L,,0,0,0,,CHAT?
-Dialogue: 0,0:00:16.66,0:00:17.10,L,,0,0,0,,HEY
-Dialogue: 0,0:00:17.10,0:00:17.36,L,,0,0,0,,HEY
-Dialogue: 0,0:00:17.36,0:00:17.80,L,,0,0,0,,HEY
-Dialogue: 1,0:00:17.87,0:00:19.10,S,,0,0,0,,{\an5\pos(540,1161)\fs165\c&HDCF6FF&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1233,\fscx110\fscy110)}MAYO!
-Dialogue: 0,0:00:19.15,0:00:20.05,L,,0,0,0,,INSTEAD OF
-Dialogue: 0,0:00:20.05,0:00:20.51,L,,0,0,0,,MUSTARD
-Dialogue: 0,0:00:20.51,0:00:21.09,L,,0,0,0,,I SCREAM
-Dialogue: 0,0:00:21.09,0:00:21.68,L,,0,0,0,,MAYO
-Dialogue: 0,0:00:21.71,0:00:22.23,L,,0,0,0,,THIS IS
-Dialogue: 0,0:00:22.23,0:00:22.98,L,,0,0,0,,GENIUS
-Dialogue: 0,0:00:22.98,0:00:23.33,L,,0,0,0,,CHAT
-Dialogue: 0,0:00:23.33,0:00:23.97,L,,0,0,0,,YOU GUYS
-Dialogue: 0,0:00:23.97,0:00:24.61,L,,0,0,0,,ARE F***ING
-Dialogue: 0,0:00:24.61,0:00:25.33,L,,0,0,0,,GENIUSES
-Dialogue: 1,0:00:25.33,0:00:26.73,T,,0,0,0,,{\an7\pos(28,678)}CHAT:
-Dialogue: 0,0:00:26.73,0:00:27.58,L,,0,0,0,,SHOULD IT BE
-Dialogue: 0,0:00:27.58,0:00:28.03,L,,0,0,0,,MAYO
-Dialogue: 0,0:00:28.03,0:00:28.43,L,,0,0,0,,OR
-Dialogue: 0,0:00:28.93,0:00:30.33,L,,0,0,0,,SPICY MAYO?
-Dialogue: 1,0:00:26.73,0:00:29.13,T,,0,0,0,,{\an7\pos(28,678)}A FEW STREAMS LATER
-Dialogue: 0,0:00:30.34,0:00:30.98,L,,0,0,0,,HEY
-Dialogue: 0,0:00:30.98,0:00:31.18,L,,0,0,0,,HEY
-Dialogue: 0,0:00:31.18,0:00:31.60,L,,0,0,0,,HEY
-Dialogue: 1,0:00:30.33,0:00:31.80,T,,0,0,0,,{\an7\pos(28,678)}IT GOT WORSE
-Dialogue: 1,0:00:31.80,0:00:33.30,S,,0,0,0,,{\an5\pos(540,1161)\fs136\c&H4B8AF5&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1499,\fscx110\fscy110)}SPICY MAYO!
-Dialogue: 0,0:00:33.33,0:00:34.01,L,,0,0,0,,WHY WAS THAT
-Dialogue: 0,0:00:34.01,0:00:34.68,L,,0,0,0,,SPICY?
-Dialogue: 0,0:00:34.74,0:00:35.10,L,,0,0,0,,HEY
-Dialogue: 0,0:00:35.10,0:00:35.42,L,,0,0,0,,HEY
-Dialogue: 0,0:00:35.42,0:00:35.63,L,,0,0,0,,HEY
-Dialogue: 1,0:00:35.77,0:00:37.07,S,,0,0,0,,{\an5\pos(540,1161)\fs165\c&H1F3BFF&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1299,\fscx110\fscy110)}SRIRACHA!
-Dialogue: 0,0:00:37.57,0:00:38.17,L,,0,0,0,,DID YOU HEAR
-Dialogue: 0,0:00:38.17,0:00:39.47,L,,0,0,0,,THE MAYO PART?
-Dialogue: 0,0:00:39.50,0:00:39.92,L,,0,0,0,,THAT SH*T WENT
-Dialogue: 0,0:00:39.92,0:00:40.47,L,,0,0,0,,NUTS ON
-Dialogue: 0,0:00:40.47,0:00:40.87,L,,0,0,0,,TIKTOK
-Dialogue: 0,0:00:40.87,0:00:41.63,L,,0,0,0,,FOR NO REASON
-Dialogue: 1,0:00:41.63,0:00:43.03,S,,0,0,0,,{\an5\pos(540,1161)\fs165\c&H1F3BFF&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1399,\fscx110\fscy110)}SRIRACHA!
-Dialogue: 1,0:00:41.63,0:00:43.03,T,,0,0,0,,{\an7\pos(28,678)}SO I SHOT THE VIDEO
+Dialogue: 1,0:00:07.33,0:00:09.07,S,,0,0,0,,{\an5\pos(540,1161)\fs107\c&H00A8F0&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1733,\fscx110\fscy110)}HONEY MUSTARD!
+Dialogue: 1,0:00:09.07,0:00:10.77,T,,0,0,0,,{\an7\pos(28,678)}THEN CHAT TYPED THIS
+Dialogue: 0,0:00:10.80,0:00:11.48,L,,0,0,0,,YEAH
+Dialogue: 0,0:00:11.48,0:00:12.04,L,,0,0,0,,WHAT'S WRONG
+Dialogue: 0,0:00:12.04,0:00:12.43,L,,0,0,0,,WITH HONEY
+Dialogue: 0,0:00:12.43,0:00:12.86,L,,0,0,0,,MUSTARD
+Dialogue: 0,0:00:12.86,0:00:13.47,L,,0,0,0,,KENDRICK?
+Dialogue: 0,0:00:13.53,0:00:14.21,L,,0,0,0,,OKAY
+Dialogue: 0,0:00:14.21,0:00:14.49,L,,0,0,0,,MAYO OR
+Dialogue: 0,0:00:14.49,0:00:15.33,L,,0,0,0,,HONEY MUSTARD
+Dialogue: 0,0:00:15.33,0:00:15.69,L,,0,0,0,,CHAT?
+Dialogue: 0,0:00:15.76,0:00:16.20,L,,0,0,0,,HEY
+Dialogue: 0,0:00:16.20,0:00:16.46,L,,0,0,0,,HEY
+Dialogue: 0,0:00:16.46,0:00:16.90,L,,0,0,0,,HEY
+Dialogue: 1,0:00:16.97,0:00:18.20,S,,0,0,0,,{\an5\pos(540,1161)\fs165\c&HDCF6FF&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1233,\fscx110\fscy110)}MAYO!
+Dialogue: 0,0:00:18.22,0:00:18.57,L,,0,0,0,,CHAT
+Dialogue: 0,0:00:18.57,0:00:19.21,L,,0,0,0,,YOU GUYS
+Dialogue: 0,0:00:19.21,0:00:19.85,L,,0,0,0,,ARE F***ING
+Dialogue: 0,0:00:19.85,0:00:20.57,L,,0,0,0,,GENIUSES
+Dialogue: 0,0:00:20.60,0:00:21.20,L,,0,0,0,,DID YOU HEAR
+Dialogue: 0,0:00:21.20,0:00:22.50,L,,0,0,0,,THE MAYO PART?
+Dialogue: 1,0:00:20.57,0:00:22.50,T,,0,0,0,,{\an7\pos(28,678)}A FEW STREAMS LATER
+Dialogue: 0,0:00:22.53,0:00:22.95,L,,0,0,0,,THAT SH*T WENT
+Dialogue: 0,0:00:22.95,0:00:23.50,L,,0,0,0,,NUTS ON
+Dialogue: 0,0:00:23.50,0:00:23.90,L,,0,0,0,,TIKTOK
+Dialogue: 0,0:00:23.90,0:00:24.67,L,,0,0,0,,FOR NO REASON
+Dialogue: 0,0:00:24.68,0:00:25.08,L,,0,0,0,,SHOULD IT BE
+Dialogue: 0,0:00:25.08,0:00:25.53,L,,0,0,0,,MAYO
+Dialogue: 0,0:00:25.53,0:00:25.93,L,,0,0,0,,OR
+Dialogue: 0,0:00:26.43,0:00:27.83,L,,0,0,0,,SPICY MAYO?
+Dialogue: 0,0:00:27.84,0:00:28.48,L,,0,0,0,,HEY
+Dialogue: 0,0:00:28.48,0:00:28.68,L,,0,0,0,,HEY
+Dialogue: 0,0:00:28.68,0:00:29.10,L,,0,0,0,,HEY
+Dialogue: 1,0:00:27.83,0:00:29.30,T,,0,0,0,,{\an7\pos(28,678)}IT GOT WORSE
+Dialogue: 1,0:00:29.30,0:00:30.80,S,,0,0,0,,{\an5\pos(540,1161)\fs136\c&H4B8AF5&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1500,\fscx110\fscy110)}SPICY MAYO!
+Dialogue: 0,0:00:30.83,0:00:31.51,L,,0,0,0,,WHY WAS THAT
+Dialogue: 0,0:00:31.51,0:00:32.18,L,,0,0,0,,SPICY?
+Dialogue: 0,0:00:32.24,0:00:32.60,L,,0,0,0,,HEY
+Dialogue: 0,0:00:32.60,0:00:32.92,L,,0,0,0,,HEY
+Dialogue: 0,0:00:32.92,0:00:33.13,L,,0,0,0,,HEY
+Dialogue: 1,0:00:33.27,0:00:34.57,S,,0,0,0,,{\an5\pos(540,1161)\fs165\c&H1F3BFF&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1299,\fscx110\fscy110)}SRIRACHA!
+Dialogue: 1,0:00:35.03,0:00:36.43,S,,0,0,0,,{\an5\pos(540,1161)\fs165\c&H1F3BFF&\fscx35\fscy35\t(0,100,\fscx108\fscy108)\t(100,170,\fscx100\fscy100)\t(170,1399,\fscx110\fscy110)}SRIRACHA!
+Dialogue: 1,0:00:35.03,0:00:36.43,T,,0,0,0,,{\an7\pos(28,678)}SO I SHOT THE VIDEO
