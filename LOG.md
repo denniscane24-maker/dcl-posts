@@ -52,3 +52,4 @@ Scorer recalibrated (solidity now = share of strongly different overlay pixels):
 | W3 | 2026-12-21 20:08 (Indianapolis) | 16:9 band, captions moved UP INTO the box (user: "perfect"), no graphics, middle segment 42-67 s | caption position (below box -> inside box) | cov_producer_adlibs | PENDING (Metricool 479574523, scorer 93) |
 Tools added: find_segments.py (lyric-timing segment ranker), short_factory.py layout "wide", yt-dlp installed in the scratch venv. Metricool has no delete tool; old posts must be deleted by the user in the planner.
 | W4 | 2026-12-21 20:40 | 16:9, captions in box, INTRO 0-24 s | segment (intro) | cov_adlibs_zoom2 | PENDING 479607561, scorer 93 |
+| W5 | 2026-12-21 20:52 | 16:9, captions in box, fast-flow segment 15.6-39 s | segment | cov_adlibs_zoom1 | PENDING 479627443, scorer 100 |
