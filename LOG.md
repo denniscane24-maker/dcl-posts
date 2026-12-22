@@ -54,3 +54,6 @@ Tools added: find_segments.py (lyric-timing segment ranker), short_factory.py la
 | W4 | 2026-12-21 20:40 | 16:9, captions in box, INTRO 0-24 s | segment (intro) | cov_adlibs_zoom2 | PENDING 479607561, scorer 93 |
 | W5 | 2026-12-21 20:52 | 16:9, captions in box, fast-flow segment 15.6-39 s | segment | cov_adlibs_zoom1 | PENDING 479627443, scorer 100 |
 | R1 | 2026-12-21 22:00 | hook-first: starts on "YEAH F**K AARON RODGERS" (1.66-24 s), 16:9, captions in box | hook-first cut | cov_adlibs_zoom3 | PENDING 479686221, scorer 93 |
+| R1 (fixed) | 22:00 | updated: photo card now inside the 16:9 box (was on the black), laugh emoji in caption | animation placement | cov_adlibs_zoom3 | PENDING 479700880 |
+| Q1 | 2026-12-21 22:36 | QUALITY cut: Rodgers hook, ONE word at a time, laughing emoji title, cards inside box | words/caption=1 + emoji | cov_adlibs_zoom2 | PENDING 479709255, scorer 93 |
+NOTE: W1/W3/W4/W5 were rendered BEFORE the card-placement fix; W4/W5 may show photo cards on the black area.
