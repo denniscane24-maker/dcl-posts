@@ -58,3 +58,4 @@ Tools added: find_segments.py (lyric-timing segment ranker), short_factory.py la
 | Q1 | 2026-12-21 22:36 | QUALITY cut: Rodgers hook, ONE word at a time, laughing emoji title, cards inside box | words/caption=1 + emoji | cov_adlibs_zoom2 | PENDING 479709255, scorer 93 |
 NOTE: W1/W3/W4/W5 were rendered BEFORE the card-placement fix; W4/W5 may show photo cards on the black area.
 | Q1-all | 2026-12-21 23:05 | Q1 posted as normal Instagram Reel + TikTok + YouTube Short (user OK: "just do it", no 10k rule) | all-platform launch | cov_adlibs_zoom2 | PENDING 479725070 (Q1 trial 479709255 also pending) |
+STATUS 2026-12-22 00:30 Indy: PUBLISHED as Trial Reels: W3 (DhO1mJLIsM_), W4 (DhO5V90u-TX), W5 (DhO6u87TkY7), R1 fixed (DhPCvb9P9Fb). FAILED "You have reached your Metricool account limit": Q1 trial (479709255) and Q1 all-platform (479725070). New TikTok+YouTube Q1 post for 2026-12-22 12:00 EST = 479834754 (may hit the same limit).
