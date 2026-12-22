@@ -58,11 +58,18 @@ def find(u, slug, a=None, b=None):
     print(len(K), "moments ->", d/"moments.json"); [print("note", b) for b in bad]
 def record(u, slug, *a):
     v = vid(u); d = ROOT/slug; a = list(a); shape = a.pop(0) if a and a[0] in ("tall", "wide") else None
-    if not shape: i = info(v); shape = "tall" if "/shorts/" in u or i.get("height", 0) > i.get("width", 0) else "wide"
     if a and a[0].startswith("top"): a = [f"{max(0, m['s']-8):.1f}-{m['e']+8:.1f}" for m in json.loads((d/"moments.json").read_text())["moments"][:int(a[0][3:] or 3)]]     # wide margins: Gemini's times are approximate, exact cuts come from `words`
     if not a or not all(re.fullmatch(r"\d+(\.\d+)?-\d+(\.\d+)?", x) and sec(x.split("-")[1]) > sec(x.split("-")[0]) for x in a): sys.exit("give parts as START-END in seconds, or topN")
-    log = d/"log.txt"; d.mkdir(parents=True, exist_ok=True); log.unlink() if log.exists() else None
-    subprocess.run(["open", "-n", "-W", str(ROOT/"Clip Recorder.app"), "--args", v, str(d), shape, *a], check=True, timeout=sum(sec(x.split("-")[1])-sec(x.split("-")[0])+170 for x in a)); print(log.read_text())
+    d.mkdir(parents=True, exist_ok=True); log = d/"log.txt"
+    def run(shape, a, d):
+        d.mkdir(exist_ok=True); subprocess.run(["open", "-n", "-W", str(ROOT/"Clip Recorder.app"), "--args", v, str(d), shape, *a], check=True, timeout=sum(sec(x.split("-")[1])-sec(x.split("-")[0])+170 for x in a)); return (d/"log.txt").read_text()
+    if not shape:                                           # 2 second look: a vertical stream shows black at both sides of a wide window
+        q = sec(a[0].split("-")[0]); o = run("wide", [f"{q:.1f}-{q+2:.1f}"], d/"probe"); f = list((d/"probe").glob("rec_*.mp4"))
+        if "FINISHED" not in o or not f: sys.exit(o)
+        e = subprocess.run([str(T/"ffmpeg"), "-i", str(f[0]), "-vf", "cropdetect=24:2:0", "-f", "null", "-"], stderr=subprocess.PIPE, universal_newlines=True).stderr; w = [int(x) for x in re.findall(r"crop=(\d+):", e)]
+        for x in f: x.unlink()
+        shape = "tall" if w and w[-1] < 1000 else "wide"; print("shape:", shape)
+    log.unlink() if log.exists() else None; print(run(shape, a, d))
     for r in json.loads((d/"rec.json").read_text()) if (d/"rec.json").exists() else []:
         n = r["want"][1]-r["want"][0]; c = [x for x, y in (("no sound", r["peak"] < .01), ("picture froze or stuttered", r["frames"] < n*8), ("playback was interrupted (ad or buffering): record again", abs(float(subprocess.run([str(T/"ffprobe"), "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(d/r["file"])], stdout=subprocess.PIPE, universal_newlines=True).stdout or 0)-(r["source_end"]-r["source_start"])) > .6)) if y]
         print(r["file"], "GOOD" if not c else "PROBLEM: "+", ".join(c))
