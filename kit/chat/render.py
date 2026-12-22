@@ -1,0 +1,17 @@
+import json, subprocess, sys, os
+from concurrent.futures import ThreadPoolExecutor
+H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); P = json.loads(open("plan.json").read().replace("@D", sys.argv[1]).replace("@T", os.path.expanduser("~/dcl-tools"))); F = os.path.expanduser("~/dcl-tools/ffmpeg")
+def run(c):
+    r = subprocess.run(c, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+    if r.returncode: print(" ".join(c)[:300], r.stderr[-700:]); os._exit(1)
+def seg(kv):
+    k, s = kv; d = s["d"]; v = "[0:v]fps=30,crop=%s,scale=%s,setsar=1%s" % (s["crop"], "1080:608:flags=lanczos", ",unsharp=5:5:0.6" if s["sharp"] else "")
+    if s["split"]:
+        v = "[0:v]fps=30,crop=360:405:%d:%s,scale=540:608:flags=lanczos,setsar=1[r];[2:v]scale=540:608:force_original_aspect_ratio=increase,crop=540:608:(iw-540)/2:(ih-608)*0.12,fps=30,setsar=1[l];[l][r]hstack" % (s["hx"], s["crop"].split(":")[3])
+    c = [F, "-v", "error", "-y", "-ss", "%.4f" % s["ss"], "-i", s.get("vsrc", s["src"]), "-ss", "%.4f" % s["ass_"], "-t", "%.4f" % d, "-i", s["src"]] + (["-loop", "1", "-i", s["split"]] if s["split"] else [])
+    run(c + ["-filter_complex", v + "[v];[1:a]aresample=48000,aformat=channel_layouts=stereo,asetpts=PTS-STARTPTS,volume=%.1fdB,alimiter=limit=0.89,apad,atrim=0:%.4f,afade=t=in:d=0.008,afade=t=out:st=%.4f:d=0.008[a]" % (s["gain"], d, d-.008), "-map", "[v]", "-map", "[a]", "-frames:v", str(round(d*30)), "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "s%02d.mov" % k])
+with ThreadPoolExecutor(3) as e: list(e.map(seg, enumerate(P["segs"])))
+n = len(P["segs"]); inp = sum([["-i", "s%02d.mov" % k] for k in range(n)], [])
+f = "".join("[%d:v][%d:a]" % (k, k) for k in range(n)) + "concat=n=%d:v=1:a=1[c][m];[m]asplit[m0][stem];[%d:v]format=gray[mk];[%d:v]format=rgb24[fc];[fc][mk]alphamerge[fx];[c][fx]overlay=0:0:format=auto,pad=1080:1920:0:656:black[p];[p][%d:v]overlay=(W-w)/2:330,ass=cap.ass:fontsdir=.[v];[m0][%d:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]" % (n, n+3, n, n+1, n+2)
+run([F, "-v", "error", "-y"] + inp + ["-i", "fxc.mp4", "-i", "title.png", "-i", "sfx.flac", "-i", "fxm.mp4", "-filter_complex", f, "-map", "[v]", "-map", "[a]", "-r", "30", "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", P["out"], "-map", "[stem]", "-ar", "16000", "-ac", "1", "voice.wav"])
+print("done", P["out"], "%.1f s" % P["T"])
