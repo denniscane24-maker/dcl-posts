@@ -8,12 +8,15 @@
   python3 poster.py list | ok ID | skip ID | send ID | done ID --note "where" | edit ID [--title T] [--caption C]
   python3 poster.py video ID                  READ ONLY: is this YouTube video up, on which channel, public or not
   python3 poster.py safari APP @ACCOUNT       notes that Dennis confirmed Safari is signed in to that account (nothing is read from Safari)
+  python3 poster.py metricool --accounts instagram=@A,tiktok=@A --used 20 --limit 20 --resets 2027-01-01     Claude notes what Metricool itself answered (read only)
+  python3 poster.py claude                    what Claude may send through Metricool now, with the exact fields. claude ID locks one just before sending. Then done ID --note LINK, or back ID if it did not go out
         ok   = Dennis said yes to this one (only after he did). done = he already posted it himself, never send it
         test = Instagram fetches the video and prepares it without publishing. This DOES hand the video to Instagram, so only with his OK
 
 Rules (his answers, 2026-12-22), kept inside send() so no way around them: trial reels go out by themselves once --checked; everything else needs his OK; at most 3 posts a day per app,
 3 hours apart; the same video never goes to the same place twice.
-Two ways to post. By itself: the app's official API (status "on"). By hand in Safari: the page shows account, video and words, he ticks that they are right, gets the video in Finder, the words on
+Three ways to post, never mixed up on the page. 1 By itself: the app's official API (status "on"). 2 Claude through Metricool's official connector, free plan, no key here: this program cannot
+reach Metricool, it only knows what Claude noted, and says blocked when the month's free posts are used up. 3 By hand in Safari: the page shows account, video and words, he ticks that they are right, gets the video in Finder, the words on
 the clipboard and the app's normal website, and presses Post himself. This program never touches Safari, its cookies or its sign-ins, and never uses an app's private addresses. While he is at it
 the post is locked, so it cannot go out a second time by itself.
 Official APIs only. Instagram: a token he makes for his own account (60 days, renewed by itself), video and cover are fetched from a public address. YouTube: Google sign-in, uploads are public
@@ -281,7 +284,7 @@ def mark(it):
         for b in iter(lambda: x.read(1 << 20), b""): h.update(b)
     return h.hexdigest()
 def twin(it, states): m = mark(it); return next((x for x in items() if x["id"] != it["id"] and x["to"] == it["to"] and x["state"] in states and mark(x) == m), None)
-GONE = ("sending", "posted", "unsure", "safari")
+GONE = ("sending", "posted", "unsure", "safari", "claude")
 def add(video, title, caption, to, cover=None, video_url=None, cover_url=None, at=None, checked=False):
     out = []
     for t in to:
@@ -299,6 +302,11 @@ def yes(i, by):
     with LOCK:
         if next((x["state"] for x in items() if x["id"] == i), None) in GONE: raise Fail("that one already went out, or you are posting it in Safari right now")
         return edit(i, state="ready", approved=dict(by=by, when=time.time()))
+def skip(i):
+    """leave one out. A post that went out, or is on its way, stays in the list: that is what stops the same video going twice"""
+    with LOCK:
+        if next((x["state"] for x in items() if x["id"] == i), None) in GONE: raise Fail("that one already went out or is on its way, so it stays in the list")
+        return edit(i, state="skipped", approved=None)
 def may(it): return bool(it.get("approved") or (it["to"] in AUTO and it.get("checked")))
 def times(it, L=None): return [x.get("began", x.get("done", 0)) for x in (L or items()) if x["id"] != it["id"] and x["state"] in GONE and APP[x["to"]] == APP[it["to"]]]
 def full(it, now, L=None): return sum(dt.datetime.fromtimestamp(p).date() == dt.datetime.fromtimestamp(now).date() for p in times(it, L)) >= MAX_DAY
@@ -322,13 +330,44 @@ def hand(i, step, link=""):
         it = next((x for x in items() if x["id"] == i), None)
         if not it: raise Fail(f"nothing in the queue is called {i}")
         if step == "start":
-            if it["state"] in ("sending", "posted", "unsure"): raise Fail("that one is already "+it["state"])
+            if it["state"] in GONE and it["state"] != "safari": raise Fail("that one is already "+dict(claude="with Claude (Metricool). Take it back first").get(it["state"], it["state"]))
             if full(it, time.time()): raise Fail(f"already {MAX_DAY} posts on {APP[it['to']]} today. It can go tomorrow")
             x = twin(it, GONE)
             if x: raise Fail(f"this video already went to {it['to']} ({x['id']})")
             return edit(i, state="safari", approved=dict(by="page", when=time.time()))
-        if step == "back": return edit(i, state="waiting", approved=None) if it["state"] == "safari" else it
+        if step == "back": return edit(i, state="waiting", approved=None) if it["state"] in ("safari", "claude") else it
         link = str(link or "").strip()[:200]; return edit(i, state="posted", began=time.time(), done=time.time(), result="You posted this one yourself"+(": "+link if re.match(r"https://[\w.\-]+/", link) else ""))
+def metricool(app=None):
+    """what Claude last heard from Metricool: ok, blocked (free posts used up), old (needs a fresh look) or none"""
+    m = health("metricool"); a = (m.get("accounts") or {}).get(app) if app else m.get("accounts")
+    if not a: return dict(state="none")
+    today = dt.date.today().isoformat(); st = "old" if today >= m["resets"] or time.time()-m["when"] > 7*86400 else "blocked" if m["used"] >= m["limit"] else "ok"
+    return dict(state=st, account=a, used=m["used"], limit=m["limit"], resets=m["resets"], when=m["when"])
+def fields(it):
+    """the post as Metricool's createScheduledPost wants it. A trial reel is always TRIAL_REEL: there is no way here to turn it into a normal one"""
+    if not str(it.get("video_url") or "").startswith("https://"): raise Fail("Metricool needs a public address for the video (--video-url)")
+    f = dict(autoPublish=True, draft=False, text=it["caption"], media=[it["video_url"]], providers=[dict(network=APP[it["to"]])])
+    if it.get("cover_url"): f["videoThumbnailUrl"] = it["cover_url"]
+    if it["to"] == "tiktok": f["tiktokData"] = dict(privacyOption="PUBLIC_TO_EVERYONE", title=it["title"][:90])
+    elif it["to"] in ("ig_trial", "ig_reel"): f["instagramData"] = dict(type=dict(ig_trial="TRIAL_REEL", ig_reel="REEL")[it["to"]])
+    else: raise Fail("YouTube has its own connection")
+    return f
+def to_claude(i, by="page"):
+    """Dennis's OK for Claude to send this one through Metricool. Locks it, so nothing else can send it too"""
+    with LOCK:
+        it = next((x for x in items() if x["id"] == i), None)
+        if not it: raise Fail(f"nothing in the queue is called {i}")
+        if it["state"] in GONE: raise Fail("that one is already "+it["state"])
+        fields(it); m = metricool(APP[it["to"]])
+        if m["state"] == "none": raise Fail("Metricool is not set up for this app")
+        if m["state"] == "blocked": raise Fail(f"Metricool is blocked: {m['used']} of {m['limit']} free posts used, open again on {m['resets']}. Use Safari")
+        if full(it, time.time()): raise Fail(f"already {MAX_DAY} posts on {APP[it['to']]} today. It can go tomorrow")
+        x = twin(it, GONE)
+        if x: raise Fail(f"this video already went to {it['to']} ({x['id']})")
+        return edit(i, state="claude", approved=dict(by=by, when=time.time()), began=time.time())
+def for_claude():
+    """approved for Metricool: what he handed over, and checked trial reels while Instagram has no direct connection"""
+    return [x for x in items() if x["state"] == "claude" or (x["state"] == "ready" and x["to"] in AUTO and may(x) and not connected(APP[x["to"]]))]
 SITE = dict(instagram="https://www.instagram.com/", tiktok="https://www.tiktok.com/tiktokstudio/upload", youtube="https://www.youtube.com/upload")
 def safari(app, account):
     a = str(account).strip()[:60]
@@ -345,7 +384,7 @@ def status(app=None):
     if not app: return {a: status(a) for a in APPS}
     k = keys(app); h = health(app); inn = bool(k.get("token") or k.get("refresh")); p = h.get("problem"); away = h.get("away") or 0
     st = ("on" if h.get("ok") and k.get("name") and not (p and not p.get("aside")) else "unsure") if inn else "none" if not k.get("client") else "away" if away and time.time()-away < 900 else "codes"
-    return dict(state=st, connected=st == "on", name=k.get("name", "") if inn else "", keys=bool(k.get("client") or k.get("token")), checked=h.get("ok"), codes_ok=bool(h.get("codes")), away=away, problem=p, made=k.get("made") if inn else None, safari=h.get("safari"), site=SITE[app])
+    return dict(state=st, connected=st == "on", name=k.get("name", "") if inn else "", keys=bool(k.get("client") or k.get("token")), checked=h.get("ok"), codes_ok=bool(h.get("codes")), away=away, problem=p, made=k.get("made") if inn else None, safari=h.get("safari"), site=SITE[app], metricool=metricool(app))
 def connected(a): return status(a)["connected"]
 def loop():
     while True:
@@ -408,8 +447,9 @@ class Page(BaseHTTPRequestHandler):
             elif a == "/check" and app: return self.out(200, dict(ok=check(app)))
             elif a == "/forget" and app: forget(app, bool(j.get("codes")))
             elif a == "/ok": yes(j["id"], "page")
-            elif a == "/skip": edit(j["id"], state="skipped", approved=None)
+            elif a == "/skip": skip(j["id"])
             elif a == "/hand" and j.get("step") in ("start", "back", "done"): hand(j["id"], j["step"], j.get("link"))
+            elif a == "/claude": to_claude(j["id"])
             elif a == "/safari" and app: safari(app, j.get("account", ""))
             elif a == "/finder": subprocess.run([os.environ.get("POSTER_FINDER", "/usr/bin/open"), "-R", next(x for x in items() if x["id"] == j["id"])["video"]], timeout=20)
             elif a == "/now":
@@ -426,8 +466,8 @@ class Page(BaseHTTPRequestHandler):
         try: send(i)
         except Fail as e: edit(i, result=clean(e))
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("do", choices="serve status check video safari add list ok skip send done edit test".split()); a.add_argument("id", nargs="?"); a.add_argument("account", nargs="?")
-    for n in ("video", "title", "caption", "to", "cover", "video-url", "cover-url", "at", "note"): a.add_argument("--"+n)
+    a = argparse.ArgumentParser(); a.add_argument("do", choices="serve status check video safari metricool claude back add list ok skip send done edit test".split()); a.add_argument("id", nargs="?"); a.add_argument("account", nargs="?")
+    for n in ("video", "title", "caption", "to", "cover", "video-url", "cover-url", "at", "note", "accounts", "used", "limit", "resets"): a.add_argument("--"+n)
     a.add_argument("--checked", action="store_true"); x = a.parse_args(); show = lambda i: print(i["id"], i["to"], i["state"], "|", i["title"], "|", i.get("result", ""))
     try:
         if x.do == "serve": threading.Thread(target=loop, daemon=True).start(); print("open", ME, flush=True); ThreadingHTTPServer(("127.0.0.1", PORT), Page).serve_forever()
@@ -436,13 +476,24 @@ def main():
                 try: r = check(k) if x.do == "check" else ""
                 except Exception: r = ""
                 v = status(k); w = dict(on="CONNECTED as "+v["name"], unsure="signed in, but the last check failed", away="NOT connected: codes saved, sign-in page open", codes="NOT connected: codes saved, not signed in", none="NOT connected: no codes yet")[v["state"]]
-                print(f"{k:10s}", w, "| Safari:", (v["safari"] or {}).get("account", "not confirmed"), "|", r, *([f"\n{'':10s} problem: {v['problem']['what']} {v['problem']['fix']}\n{'':10s} it said: {v['problem']['said']}"] if v["problem"] else []))
+                print(f"{k:10s}", w, "| Safari:", (v["safari"] or {}).get("account", "not confirmed"), "| Metricool:", v["metricool"]["state"], "|", r, *([f"\n{'':10s} problem: {v['problem']['what']} {v['problem']['fix']}\n{'':10s} it said: {v['problem']['said']}"] if v["problem"] else []))
         elif x.do == "video": print(yt_video(x.id))
         elif x.do == "safari": print(x.id, safari(x.id, x.account or "")["safari"]["account"] if x.id in APPS else "?")
+        elif x.do == "metricool":
+            if x.accounts: dt.date.fromisoformat(x.resets); health("metricool", accounts=dict(p.split("=", 1) for p in x.accounts.split(",")), used=int(x.used), limit=int(x.limit), resets=x.resets, when=time.time())
+            for k in ("instagram", "tiktok"): print(k, metricool(k))
+        elif x.do == "claude" and x.id:
+            if x.id not in [y["id"] for y in for_claude()]: raise Fail("Dennis has not handed that one over")
+            it = next(y for y in for_claude() if y["id"] == x.id); show(it if it["state"] == "claude" else to_claude(x.id, "rule: checked trial reel"))
+        elif x.do == "claude":
+            for it in for_claude():
+                m = metricool(APP[it["to"]]); print(it["id"], it["to"], "| Metricool:", m["state"], m.get("account", ""), "|", "look first with getScheduledPosts that it is not there yet" if m["state"] == "ok" else "DO NOT SEND")
+                if m["state"] == "ok": print(json.dumps(fields(it), ensure_ascii=False))
+        elif x.do == "back": show(hand(x.id, "back"))
         elif x.do == "add": [show(i) for i in add(x.video, x.title, x.caption, x.to.split(","), x.cover, x.video_url, x.cover_url, dt.datetime.strptime(x.at, "%Y-%m-%d %H:%M").timestamp() if x.at else None, x.checked)]
         elif x.do == "list": [show(i) for i in items()]
         elif x.do == "ok": show(yes(x.id, "chat"))
-        elif x.do == "skip": show(edit(x.id, state="skipped", approved=None))
+        elif x.do == "skip": show(skip(x.id))
         elif x.do == "done": show(edit(x.id, state="posted", result=x.note or "posted by hand", began=time.time(), done=time.time()))
         elif x.do == "edit":                                           # new words need a new OK
             it = edit(x.id, **{k: v for k, v in (("title", x.title), ("caption", x.caption)) if v}); show(edit(x.id, state="waiting", approved=None) if it["state"] == "ready" and it["to"] not in AUTO else it)
