@@ -9,6 +9,8 @@ Page: http://localhost:8790. Decided 2026-12-23: no Facebook account, no paid se
 | Instagram trial reel | Safari ONLY if a switch named **Trial** is visible and on. Otherwise the Instagram app on his phone | Dennis |
 | Instagram and TikTok through Metricool | blocked until Jan 1 2027 (20 of 20 free posts used), then 20 a month | Claude's cloud session, after Dennis's OK |
 
+In a Claude chat the skill `dennis-cayne-publisher` runs all of this. Dry run of one post: `python3 poster.py preview ID` (changes nothing).
+
 ## Every post by hand
 1. Dennis presses **Post it in Safari** on the page, looks at the account, the video and the words, ticks the box himself and presses **Start**. That locks the post: no other route can send it.
 2. He presses **Copy steps for a helper**. (Same text: `python3 poster.py helper ID`. It refuses before Start.) The text holds this one post: account, video path, cover, words, and every stop.

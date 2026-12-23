@@ -8,6 +8,7 @@
   python3 poster.py list | ok ID | skip ID | send ID | done ID --note "where" | edit ID [--title T] [--caption C]
   python3 poster.py video ID                  READ ONLY: is this YouTube video up, on which channel, public or not
   python3 poster.py safari APP @ACCOUNT       notes that Dennis confirmed Safari is signed in to that account (nothing is read from Safari)
+  python3 poster.py preview ID                a dry run: account, file, words, way, what would stop it. Changes nothing
   python3 poster.py helper ID                 the steps for ChatGPT or Claude on this Mac, for a post Dennis started in Safari
   python3 poster.py metricool --accounts instagram=@A,tiktok=@A --used 20 --limit 20 --resets 2027-01-01     Claude notes what Metricool itself answered (read only)
   python3 poster.py claude                    what Claude may send through Metricool now, with the exact fields. claude ID locks one just before sending. Then done ID --note LINK, or back ID if it did not go out
@@ -286,13 +287,14 @@ def mark(it):
     return h.hexdigest()
 def twin(it, states): m = mark(it); return next((x for x in items() if x["id"] != it["id"] and x["to"] == it["to"] and x["state"] in states and mark(x) == m), None)
 GONE = ("sending", "posted", "unsure", "safari", "claude")
-def add(video, title, caption, to, cover=None, video_url=None, cover_url=None, at=None, checked=False):
+def add(video, title, caption, to, cover=None, video_url=None, cover_url=None, at=None, checked=False, twice=False):
     out = []
     for t in to:
         if t not in APP: raise Fail(f"{t}? Use one of: {', '.join(APP)}")
         for p in (video, cover):
             if p and not Path(p).exists(): raise Fail(f"no such file: {p}")
-        it = dict(id=secrets.token_hex(3), to=t, video=str(video), title=title, caption=caption, cover=cover, video_url=video_url, cover_url=cover_url, at=at or time.time(), checked=checked, state="ready" if t in AUTO and checked else "waiting", added=time.time()); it["mark"] = mark(it)
+        it = dict(id=secrets.token_hex(3), to=t, video=str(video), title=title, caption=caption, cover=cover, video_url=video_url, cover_url=cover_url, at=at or time.time(), checked=checked, state="ready" if t in AUTO and checked else "waiting", added=time.time()); it["mark"] = mark(it); x = None if twice else twin(it, GONE+("waiting", "ready", "failed"))
+        if x: raise Fail(f"this video is already in the list for {t}: {x['id']}, {x['state']}. Nothing was added")
         with LOCK:
             x = twin(it, GONE+("waiting", "ready"))
             if x: raise Fail(f"this video is already in the list for {t} ({x['id']}, {x['state']})")
@@ -370,11 +372,24 @@ def for_claude():
     """approved for Metricool: what he handed over, and checked trial reels while Instagram has no direct connection"""
     return [x for x in items() if x["state"] == "claude" or (x["state"] == "ready" and x["to"] in AUTO and may(x) and not connected(APP[x["to"]]))]
 SITE = dict(instagram="https://www.instagram.com/", tiktok="https://www.tiktok.com/tiktokstudio/upload?from=webapp&tab=video", youtube="https://www.youtube.com/upload")
-def helper(i):
-    """the steps for a screen helper (ChatGPT, or Claude's own app on this Mac) for one post Dennis approved with Start. Nothing before his OK, so a helper never gets a post he did not look at"""
+def one(i):
     it = next((x for x in items() if x["id"] == i), None)
     if not it: raise Fail(f"nothing in the queue is called {i}")
+    return it
+def helper(i):
+    """the steps for a screen helper (ChatGPT, or Claude's own app on this Mac) for one post Dennis approved with Start. Nothing before his OK, so a helper never gets a post he did not look at"""
+    it = one(i)
     if it["state"] != "safari": raise Fail("Dennis has to press Post it in Safari, tick the box and press Start first")
+    return steps(it)
+def preview(i):
+    """a dry run: what would be posted, where and how. READ ONLY, it locks and changes nothing"""
+    it = one(i); a = APP[it["to"]]; v = status(a); f = Path(it["video"]); c = it.get("cover"); x = twin(it, GONE); who = v["name"] if v["connected"] else (v["safari"] or {}).get("account")
+    no = [w for w, bad in ((f"it is already {it['state']}", it["state"] in GONE), ("the video file is missing", not f.exists()), ("the cover file is missing", bool(c) and not Path(c).exists()), (f"the same video already went there ({x['id']})" if x else "", x), (f"already {MAX_DAY} posts there today", full(it, time.time())), ("nobody confirmed the account", not who)) if bad]
+    way = "the official connection, after Dennis says yes" if v["connected"] else "by hand in Safari, after Dennis presses Start"+(". Only with a visible Trial switch that is ON, otherwise his phone" if it["to"] == "ig_trial" else "")
+    L = ["PREVIEW ONLY. Nothing is locked, attached or posted. Do not choose the file, do not press Post or Share.", f"{it['id']} | {it['to']} | {it['state']} | Dennis said yes: {'yes' if it.get('approved') else 'no'}", f"Account: {who}", f"Title: {it['title']}", f"Words: {it['caption']}",
+        f"Video: {it['video']} ({f.stat().st_size if f.exists() else 0} bytes, {mark(it)[:16]})", f"Cover: {c or 'none'}", f"Way: {way}", f"Metricool: {v['metricool']['state']}"+(f", {v['metricool']['used']} of {v['metricool']['limit']} used, open again {v['metricool']['resets']}" if v["metricool"]["state"] != "none" else ""), "Could start: "+("no, "+"; ".join(no) if no else "yes")]
+    return "\n".join(L+([] if v["connected"] or not who else ["", "The steps a helper would get after Start:", "", steps(it)]))
+def steps(it):
     a = APP[it["to"]]; who = (health(a).get("safari") or {}).get("account")
     if not who: raise Fail("nobody confirmed which account Safari is signed in to")
     pick = dict(instagram="Click New post, then Post, then Select from computer.", tiktok="Click Select video to upload.", youtube="Click Select files.")[a]
@@ -486,7 +501,7 @@ class Page(BaseHTTPRequestHandler):
         try: send(i)
         except Fail as e: edit(i, result=clean(e))
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("do", choices="serve status check video safari helper metricool claude back add list ok skip send done edit test".split()); a.add_argument("id", nargs="?"); a.add_argument("account", nargs="?")
+    a = argparse.ArgumentParser(); a.add_argument("do", choices="serve status check video safari helper preview metricool claude back add list ok skip send done edit test".split()); a.add_argument("id", nargs="?"); a.add_argument("account", nargs="?")
     for n in ("video", "title", "caption", "to", "cover", "video-url", "cover-url", "at", "note", "accounts", "used", "limit", "resets"): a.add_argument("--"+n)
     a.add_argument("--checked", action="store_true"); x = a.parse_args(); show = lambda i: print(i["id"], i["to"], i["state"], "|", i["title"], "|", i.get("result", ""))
     try:
@@ -510,6 +525,7 @@ def main():
                 m = metricool(APP[it["to"]]); print(it["id"], it["to"], "| Metricool:", m["state"], m.get("account", ""), "|", "look first with getScheduledPosts that it is not there yet" if m["state"] == "ok" else "DO NOT SEND")
                 if m["state"] == "ok": print(json.dumps(fields(it), ensure_ascii=False))
         elif x.do == "helper": print(helper(x.id))
+        elif x.do == "preview": print(preview(x.id))
         elif x.do == "back": show(hand(x.id, "back"))
         elif x.do == "add": [show(i) for i in add(x.video, x.title, x.caption, x.to.split(","), x.cover, x.video_url, x.cover_url, dt.datetime.strptime(x.at, "%Y-%m-%d %H:%M").timestamp() if x.at else None, x.checked)]
         elif x.do == "list": [show(i) for i in items()]
