@@ -60,3 +60,4 @@ NOTE: W1/W3/W4/W5 were rendered BEFORE the card-placement fix; W4/W5 may show ph
 | Q1-all | 2026-12-21 23:05 | Q1 posted as normal Instagram Reel + TikTok + YouTube Short (user OK: "just do it", no 10k rule) | all-platform launch | cov_adlibs_zoom2 | PENDING 479725070 (Q1 trial 479709255 also pending) |
 STATUS 2026-12-22 00:30 Indy: PUBLISHED as Trial Reels: W3 (DhO1mJLIsM_), W4 (DhO5V90u-TX), W5 (DhO6u87TkY7), R1 fixed (DhPCvb9P9Fb). FAILED "You have reached your Metricool account limit": Q1 trial (479709255) and Q1 all-platform (479725070). New TikTok+YouTube Q1 post for 2026-12-22 12:00 EST = 479834754 (may hit the same limit).
 - 2026-12-22 sauce_story_v2: Instagram trial 481189757, TikTok 481190641, YouTube 481190940 ALL FAILED: Metricool account limit. Not live.
+- 2026-12-22 sauce_story_v2: LIVE on YouTube (5T9zA1lx1Z4) and TikTok (7722258506975284510), posted by hand. Instagram trial reel still not posted.
